@@ -1,0 +1,106 @@
+.track-container {
+  position: relative;
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  background: linear-gradient(to bottom, #7dd3fc 0%, #7dd3fc 20%, #86efac 20%, #86efac 100%);
+  border-radius: 0.5rem;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.track-field {
+  position: relative;
+  min-height: 400px;
+  background: repeating-linear-gradient(
+    to bottom,
+    #22c55e 0px,
+    #22c55e 70px,
+    #16a34a 70px,
+    #16a34a 140px
+  );
+}
+
+.finish-line {
+  position: absolute;
+  right: 40px;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: repeating-linear-gradient(
+    45deg,
+    #000,
+    #000 10px,
+    #fff 10px,
+    #fff 20px
+  );
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+  z-index: 5;
+}
+
+.lanes-container {
+  position: relative;
+  padding: 1rem 0;
+}
+
+.lane {
+  position: relative;
+  height: 70px;
+  border-bottom: 2px dashed rgba(255, 255, 255, 0.3);
+}
+
+.lane:last-child {
+  border-bottom: none;
+}
+
+.track-decorations {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+}
+
+.flag {
+  position: absolute;
+  font-size: 2rem;
+  z-index: 1;
+}
+
+.start-flag {
+  top: 1rem;
+  left: 1rem;
+}
+
+.finish-flag {
+  top: 1rem;
+  right: 1rem;
+}
+
+/* Grass texture effect */
+.track-field::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image:
+    radial-gradient(circle at 20% 50%, rgba(34, 197, 94, 0.3) 1px, transparent 1px),
+    radial-gradient(circle at 60% 70%, rgba(34, 197, 94, 0.3) 1px, transparent 1px),
+    radial-gradient(circle at 40% 30%, rgba(34, 197, 94, 0.3) 1px, transparent 1px);
+  background-size: 50px 50px, 70px 70px, 60px 60px;
+  background-position: 0 0, 15px 15px, 30px 30px;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .lane {
+    height: 60px;
+  }
+
+  .flag {
+    font-size: 1.5rem;
+  }
+}

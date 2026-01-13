@@ -1,0 +1,90 @@
+<div class="results-container" role="region" aria-label="Race results">
+  <div class="results-header">
+    <h2 class="results-title">Race Finished!</h2>
+    <p class="results-subtitle">Final Results</p>
+  </div>
+
+  <div class="results-podium">
+    @if (horses()[1]) {
+      <div class="podium-place second-place">
+        <div class="medal">🥈</div>
+        <div class="podium-name">{{ horses()[1].name }}</div>
+        <div class="podium-time">{{ formatTime(horses()[1].finishTime) }}</div>
+        <div class="podium-stand stand-2">2</div>
+      </div>
+    }
+
+    @if (horses()[0]) {
+      <div class="podium-place first-place">
+        <div class="medal">🥇</div>
+        <div class="podium-name">{{ horses()[0].name }}</div>
+        <div class="podium-time">{{ formatTime(horses()[0].finishTime) }}</div>
+        <div class="podium-stand stand-1">1</div>
+      </div>
+    }
+
+    @if (horses()[2]) {
+      <div class="podium-place third-place">
+        <div class="medal">🥉</div>
+        <div class="podium-name">{{ horses()[2].name }}</div>
+        <div class="podium-time">{{ formatTime(horses()[2].finishTime) }}</div>
+        <div class="podium-stand stand-3">3</div>
+      </div>
+    }
+  </div>
+
+  <div class="results-list">
+    <h3 class="list-title">Complete Results</h3>
+
+    <table class="results-table">
+      <thead>
+        <tr>
+          <th>Rank</th>
+          <th>Name</th>
+          <th>Time</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (horse of horses(); track horse.id) {
+          <tr [class.winner-row]="horse.rank === 1">
+            <td class="rank-cell">
+              <span class="rank-number">{{ horse.rank }}</span>
+              <span class="medal-small">{{ getMedalEmoji(horse.rank) }}</span>
+            </td>
+            <td class="name-cell">
+              <span class="color-indicator" [style.background-color]="horse.color"></span>
+              {{ horse.name }}
+            </td>
+            <td class="time-cell">{{ formatTime(horse.finishTime) }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <div class="results-actions">
+    <button
+      type="button"
+      class="action-button primary"
+      (click)="handleReplay()"
+      aria-label="Replay with same participants"
+    >
+      🔄 Replay Race
+    </button>
+
+    <button
+      type="button"
+      class="action-button secondary"
+      (click)="handleNewRace()"
+      aria-label="Start new race with different participants"
+    >
+      ✨ New Race
+    </button>
+  </div>
+
+  <div class="winner-announcement">
+    <p class="announcement-text">
+      🎉 <strong>{{ horses()[0]?.name }}</strong> will be the next moderator! 🎉
+    </p>
+  </div>
+</div>

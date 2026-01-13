@@ -1,0 +1,63 @@
+<div class="race-page">
+  <!-- Setup Phase -->
+  @if (raceEngine.isSetup()) {
+    <app-setup-form (namesSubmitted)="handleNamesSubmitted($event)" />
+  }
+
+  <!-- Race Phase -->
+  @if (!raceEngine.isSetup() && !raceEngine.isFinished()) {
+    <div class="race-layout">
+      <!-- Header Section -->
+      <div class="race-header">
+        <app-race-controls
+          [raceState]="raceEngine.raceState()"
+          [soundEnabled]="soundService.soundEnabled()"
+          [selectedGallopSound]="soundService.selectedGallopSound()"
+          [availableGallopSounds]="soundService.availableGallopSounds()"
+          (start)="handleStart()"
+          (pause)="handlePause()"
+          (resume)="handleResume()"
+          (clear)="handleClear()"
+          (toggleSound)="handleToggleSound()"
+          (gallopSoundChange)="handleGallopSoundChange($event)"
+        />
+
+        <app-race-timer [elapsedTime]="raceEngine.elapsedTime()" />
+      </div>
+
+      <!-- Main Content -->
+      <div class="race-content">
+        <!-- Race Track -->
+        <div class="track-section">
+          <app-race-track
+            [horses]="raceEngine.horses()"
+            [isRacing]="raceEngine.isRacing()"
+          />
+        </div>
+
+        <!-- Leaderboard Sidebar -->
+        <div class="leaderboard-section">
+          <app-leaderboard [horses]="raceEngine.leaderboard()" />
+
+          <div class="race-stats">
+            <div class="stat-item">
+              <span class="stat-label">Finished:</span>
+              <span class="stat-value">
+                {{ raceEngine.finishedHorses() }} / {{ raceEngine.horses().length }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- Results Phase -->
+  @if (raceEngine.isFinished()) {
+    <app-results
+      [horses]="raceEngine.leaderboard()"
+      (replay)="handleReplay()"
+      (newRace)="handleNewRace()"
+    />
+  }
+</div>

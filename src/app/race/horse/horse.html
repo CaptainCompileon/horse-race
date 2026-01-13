@@ -1,0 +1,256 @@
+<div
+  class="horse-container"
+  [style.left.%]="leftPosition()"
+  [attr.aria-label]="horse().name + ' at position ' + horse().position"
+>
+  <div class="horse-wrapper" [class]="animationClass()" [style.transform]="'scale(' + sizeScale() + ')'">
+    <!-- Detailed SVG horse -->
+    <svg class="horse-svg" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- Pattern definitions for non-solid coats -->
+        @if (hasPattern()) {
+          @if (horse().appearance.patterns.pattern === 'spotted') {
+            <pattern [attr.id]="patternId()" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+              <circle cx="5" cy="5" r="3" [attr.fill]="horse().appearance.patterns.secondaryColor || '#000000'"/>
+              <circle cx="15" cy="12" r="2.5" [attr.fill]="horse().appearance.patterns.secondaryColor || '#000000'"/>
+            </pattern>
+          }
+          @if (horse().appearance.patterns.pattern === 'dappled') {
+            <pattern [attr.id]="patternId()" x="0" y="0" width="15" height="15" patternUnits="userSpaceOnUse">
+              <circle cx="7.5" cy="7.5" r="4" [attr.fill]="horse().appearance.patterns.secondaryColor || '#000000'" opacity="0.3"/>
+            </pattern>
+          }
+          @if (horse().appearance.patterns.pattern === 'striped') {
+            <pattern [attr.id]="patternId()" x="0" y="0" width="10" height="10" patternUnits="userSpaceOnUse">
+              <rect x="0" y="0" width="5" height="10" [attr.fill]="horse().appearance.patterns.secondaryColor || '#000000'"/>
+            </pattern>
+          }
+        }
+
+        <!-- Gradient for gradient pattern -->
+        @if (horse().appearance.patterns.pattern === 'gradient') {
+          <linearGradient [attr.id]="patternId()" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" [attr.stop-color]="horse().appearance.body.bodyColor"/>
+            <stop offset="100%" [attr.stop-color]="horse().appearance.patterns.secondaryColor || '#FFFFFF'"/>
+          </linearGradient>
+        }
+      </defs>
+
+      <!-- Horse Body (main torso) -->
+      <ellipse
+        cx="35"
+        cy="48"
+        [attr.rx]="bodyWidth()"
+        [attr.ry]="bodyHeight()"
+        [attr.fill]="hasPattern() && horse().appearance.patterns.pattern !== 'pinto' && horse().appearance.patterns.pattern !== 'gradient' ? 'url(#' + patternId() + ')' : horse().appearance.body.bodyColor"
+        [attr.stroke]="hasPattern() && horse().appearance.patterns.pattern === 'gradient' ? 'url(#' + patternId() + ')' : 'none'"
+        [attr.stroke-width]="hasPattern() && horse().appearance.patterns.pattern === 'gradient' ? '0' : '0'"
+        [style.fill]="hasPattern() && horse().appearance.patterns.pattern === 'gradient' ? 'url(#' + patternId() + ')' : ''"
+      />
+
+      <!-- Pinto patches (if pinto pattern) -->
+      @if (horse().appearance.patterns.pattern === 'pinto') {
+        <ellipse cx="30" cy="48" rx="8" ry="6" [attr.fill]="horse().appearance.patterns.secondaryColor || '#FFFFFF'"/>
+        <ellipse cx="42" cy="47" rx="6" ry="5" [attr.fill]="horse().appearance.patterns.secondaryColor || '#FFFFFF'"/>
+      }
+
+      <!-- Horse Neck -->
+      <path
+        [attr.d]="'M' + (35 + bodyWidth()) + ',48 Q' + (45 + neckLength()/2) + ',' + (40 - neckLength()/2) + ' ' + (48 + neckLength()/2) + ',35'"
+        [attr.fill]="horse().appearance.body.bodyColor"
+        [attr.stroke]="horse().appearance.body.bodyColor"
+        stroke-width="6"
+        stroke-linecap="round"
+      />
+
+      <!-- Horse Head -->
+      <g [attr.transform]="expressionTransform()">
+        <ellipse
+          cx="56"
+          cy="32"
+          rx="9"
+          ry="11"
+          [attr.fill]="horse().appearance.body.bodyColor"
+        />
+
+        <!-- Blaze marking on face -->
+        @if (horse().appearance.face.hasBlaze) {
+          <ellipse cx="56" cy="32" rx="3" ry="8" fill="white" opacity="0.9"/>
+        }
+
+        <!-- Eyes -->
+        <circle
+          cx="58"
+          cy="30"
+          [attr.r]="eyeSize()"
+          [attr.fill]="horse().appearance.face.eyeColor"
+          [attr.class]="'eye-' + eyeStyle()"
+        />
+
+        <!-- Eye expressions -->
+        @if (eyeStyle() === 'sleepy') {
+          <ellipse cx="58" cy="30" [attr.rx]="eyeSize()" [attr.ry]="eyeSize() * 0.5" fill="white" opacity="0.5"/>
+        }
+        @if (eyeStyle() === 'excited') {
+          <circle cx="58" cy="29" [attr.r]="eyeSize() * 0.5" fill="white" opacity="0.8"/>
+        }
+        @if (eyeStyle() === 'goofy') {
+          <circle cx="59" cy="30" [attr.r]="eyeSize() * 0.4" fill="white"/>
+        }
+
+        <!-- Muzzle/nose -->
+        <ellipse cx="62" cy="36" rx="4" ry="3" [attr.fill]="horse().appearance.body.bodyColor" opacity="0.8"/>
+        <circle cx="62" cy="36" r="1.5" fill="#000000" opacity="0.6"/>
+      </g>
+
+      <!-- Mane -->
+      <path
+        [attr.d]="manePath()"
+        [attr.fill]="horse().appearance.face.maneColor"
+        [attr.stroke]="horse().appearance.face.maneColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+
+      <!-- Bridle (if equipped) -->
+      @if (showBridle()) {
+        <path d="M56,32 Q60,30 62,32" fill="none" stroke="#654321" stroke-width="1.5"/>
+        <circle cx="54" cy="32" r="1.5" fill="#FFD700"/>
+      }
+
+      <!-- Goggles (if equipped) -->
+      @if (showGoggles()) {
+        <ellipse cx="58" cy="30" rx="4" ry="3" fill="none" stroke="#000000" stroke-width="1.5"/>
+        <path d="M54,30 L52,30" stroke="#000000" stroke-width="1"/>
+      }
+
+      <!-- Horse Legs (4 legs with animation) -->
+      <rect
+        x="26"
+        y="55"
+        width="3.5"
+        height="15"
+        [attr.fill]="horse().appearance.body.bodyColor"
+        class="leg leg-1"
+        rx="1.5"
+      />
+      <rect
+        x="33"
+        y="55"
+        width="3.5"
+        height="15"
+        [attr.fill]="horse().appearance.body.bodyColor"
+        class="leg leg-2"
+        rx="1.5"
+      />
+      <rect
+        x="40"
+        y="55"
+        width="3.5"
+        height="15"
+        [attr.fill]="horse().appearance.body.bodyColor"
+        class="leg leg-3"
+        rx="1.5"
+      />
+      <rect
+        x="47"
+        y="55"
+        width="3.5"
+        height="15"
+        [attr.fill]="horse().appearance.body.bodyColor"
+        class="leg leg-4"
+        rx="1.5"
+      />
+
+      <!-- Leg markings (socks/stockings) -->
+      @for (marking of horse().appearance.patterns.markings; track marking.type) {
+        @if (marking.location === 'legs') {
+          <rect x="26" [attr.y]="marking.type === 'stockings' ? '60' : '65'" width="3.5" [attr.height]="marking.type === 'stockings' ? '10' : '5'" [attr.fill]="marking.color" rx="1.5"/>
+          <rect x="33" [attr.y]="marking.type === 'stockings' ? '60' : '65'" width="3.5" [attr.height]="marking.type === 'stockings' ? '10' : '5'" [attr.fill]="marking.color" rx="1.5"/>
+          <rect x="40" [attr.y]="marking.type === 'stockings' ? '60' : '65'" width="3.5" [attr.height]="marking.type === 'stockings' ? '10' : '5'" [attr.fill]="marking.color" rx="1.5"/>
+          <rect x="47" [attr.y]="marking.type === 'stockings' ? '60' : '65'" width="3.5" [attr.height]="marking.type === 'stockings' ? '10' : '5'" [attr.fill]="marking.color" rx="1.5"/>
+        }
+      }
+
+      <!-- Saddle (if equipped) -->
+      @if (showSaddle()) {
+        <ellipse
+          cx="35"
+          cy="45"
+          rx="10"
+          ry="7"
+          [attr.fill]="horse().appearance.accessories.saddleColor"
+          opacity="0.9"
+        />
+        <!-- Saddle details -->
+        <ellipse cx="35" cy="45" rx="8" ry="5" [attr.fill]="horse().appearance.accessories.saddleColor" opacity="0.7"/>
+      }
+
+      <!-- Jockey (colored circle on saddle) -->
+      <ellipse
+        cx="35"
+        cy="40"
+        rx="8"
+        ry="7"
+        [attr.fill]="horse().color"
+        opacity="0.95"
+      />
+      <circle cx="35" cy="34" r="4.5" [attr.fill]="horse().color" opacity="0.95"/>
+
+      <!-- Racing Number Badge -->
+      @if (horse().appearance.accessories.hasRacingNumber) {
+        <circle
+          [attr.cx]="horse().appearance.accessories.numberPosition === 'side' ? 42 : 35"
+          [attr.cy]="horse().appearance.accessories.numberPosition === 'side' ? 40 : 40"
+          r="5"
+          fill="white"
+          opacity="0.95"
+          stroke="#1f2937"
+          stroke-width="0.5"
+        />
+        <text
+          [attr.x]="horse().appearance.accessories.numberPosition === 'side' ? 42 : 35"
+          [attr.y]="horse().appearance.accessories.numberPosition === 'side' ? 44 : 44"
+          text-anchor="middle"
+          font-size="7"
+          font-weight="bold"
+          fill="#1f2937"
+        >
+          {{ horse().rank || '?' }}
+        </text>
+      }
+
+      <!-- Decorations -->
+      @for (decoration of horse().appearance.accessories.decorations; track decoration.type) {
+        @if (decoration.type === 'stars') {
+          <text
+            [attr.x]="decoration.position === 'head' ? 56 : decoration.position === 'saddle' ? 35 : 30"
+            [attr.y]="decoration.position === 'head' ? 28 : decoration.position === 'saddle' ? 48 : 48"
+            font-size="6"
+          >⭐</text>
+        }
+        @if (decoration.type === 'hearts') {
+          <text
+            [attr.x]="decoration.position === 'head' ? 56 : decoration.position === 'saddle' ? 35 : 30"
+            [attr.y]="decoration.position === 'head' ? 28 : decoration.position === 'saddle' ? 48 : 48"
+            font-size="6"
+          >❤️</text>
+        }
+        @if (decoration.type === 'lightning') {
+          <text
+            [attr.x]="decoration.position === 'body' ? 30 : 35"
+            [attr.y]="decoration.position === 'body' ? 48 : 40"
+            font-size="6"
+          >⚡</text>
+        }
+        @if (decoration.type === 'crown') {
+          <text x="56" y="26" font-size="6">👑</text>
+        }
+      }
+    </svg>
+  </div>
+
+  <!-- Name label -->
+  <div class="horse-name">{{ horse().name }}</div>
+</div>

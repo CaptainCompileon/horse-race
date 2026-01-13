@@ -1,0 +1,82 @@
+<div class="controls-container">
+  <div class="controls-left">
+    <button
+      type="button"
+      class="icon-button"
+      (click)="handleToggleSound()"
+      [attr.aria-label]="soundEnabled() ? 'Mute sounds' : 'Unmute sounds'"
+      title="Toggle sound"
+    >
+      @if (soundEnabled()) {
+        <svg class="icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+        </svg>
+      } @else {
+        <svg class="icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+        </svg>
+      }
+    </button>
+
+    <select
+      class="sound-selector"
+      [value]="selectedGallopSound()"
+      (change)="handleGallopSoundChange($any($event.target).value)"
+      [disabled]="!soundEnabled()"
+      aria-label="Select gallop sound"
+    >
+      <option value="random">Random 🎲</option>
+      @for (sound of availableGallopSounds(); track sound) {
+        <option [value]="sound">{{ sound }}</option>
+      }
+    </select>
+  </div>
+
+  <div class="controls-center">
+    @if (raceState() === 'ready') {
+      <button
+        type="button"
+        class="primary-button start-button"
+        (click)="handleStart()"
+        aria-label="Start race"
+      >
+        Start Race
+      </button>
+    }
+
+    @if (raceState() === 'racing') {
+      <button
+        type="button"
+        class="secondary-button"
+        (click)="handlePause()"
+        aria-label="Pause race"
+      >
+        Pause
+      </button>
+    }
+
+    @if (raceState() === 'paused') {
+      <button
+        type="button"
+        class="primary-button"
+        (click)="handleResume()"
+        aria-label="Resume race"
+      >
+        Resume
+      </button>
+    }
+
+    @if (raceState() !== 'setup' && raceState() !== 'racing') {
+      <button
+        type="button"
+        class="secondary-button clear-button"
+        (click)="handleClear()"
+        aria-label="Clear race"
+      >
+        Clear
+      </button>
+    }
+  </div>
+
+  <div class="controls-right"></div>
+</div>

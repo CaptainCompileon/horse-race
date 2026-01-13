@@ -1,0 +1,45 @@
+<div class="leaderboard-container" role="region" aria-label="Leaderboard">
+  <h2 class="leaderboard-title">Live Leaderboard</h2>
+
+  <div class="leaderboard-list">
+    @for (horse of topHorses(); track horse.id; let index = $index) {
+      <div
+        class="leaderboard-item"
+        [class.finished]="horse.finishTime !== null"
+        [class.first-place]="index === 0"
+        [class.second-place]="index === 1"
+        [class.third-place]="index === 2"
+      >
+        <div class="rank-badge" [style.background-color]="horse.color">
+          {{ index + 1 }}
+        </div>
+
+        <div class="horse-info">
+          <div class="horse-name">{{ horse.name }}</div>
+          <div class="progress-bar">
+            <div
+              class="progress-fill"
+              [style.width.%]="getProgress(horse.position)"
+              [style.background-color]="horse.color"
+            ></div>
+          </div>
+        </div>
+
+        <div class="horse-stats">
+          @if (horse.finishTime !== null) {
+            <div class="finish-time">{{ formatTime(horse.finishTime) }}</div>
+            <div class="finished-badge">✓</div>
+          } @else {
+            <div class="position">{{ horse.position }}/1000</div>
+          }
+        </div>
+      </div>
+    }
+  </div>
+
+  @if (horses().length > 5) {
+    <div class="more-horses">
+      And {{ horses().length - 5 }} more...
+    </div>
+  }
+</div>

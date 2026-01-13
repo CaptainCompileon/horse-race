@@ -1,0 +1,117 @@
+<div class="setup-form-container">
+  <h1 class="title">Horse Racing Game</h1>
+  <p class="subtitle">Enter 2-30 colleague names to race</p>
+
+  <form (ngSubmit)="handleSubmit()" class="form">
+    <!-- Quick Actions -->
+    <div class="quick-actions">
+      <button
+        type="button"
+        class="action-button"
+        [disabled]="!hasLastNames()"
+        (click)="handleLoadLastNames()"
+      >
+        Use Last Names
+      </button>
+
+      <button
+        type="button"
+        class="action-button"
+        (click)="handleExportNames()"
+      >
+        Export Names
+      </button>
+
+      <label class="action-button file-input-label">
+        Import Names
+        <input
+          type="file"
+          accept=".json"
+          (change)="handleImportNames($event)"
+          class="file-input"
+        />
+      </label>
+
+      <button
+        type="button"
+        class="action-button"
+        (click)="toggleEditorMode()"
+      >
+        @if (editorMode() === 'textarea') {
+          Switch to List Editor
+        } @else {
+          Switch to Text Editor
+        }
+      </button>
+    </div>
+
+    <!-- Editor Mode: Textarea -->
+    @if (editorMode() === 'textarea') {
+      <label for="names-input" class="label">
+        Participant Names (one per line):
+      </label>
+
+      <textarea
+        id="names-input"
+        [value]="namesInput()"
+        (input)="updateNames($any($event.target).value)"
+        class="textarea"
+        rows="10"
+        placeholder="Alice&#10;Bob&#10;Charlie&#10;Diana"
+        aria-required="true"
+        aria-describedby="error-message"
+      ></textarea>
+    }
+
+    <!-- Editor Mode: List -->
+    @if (editorMode() === 'list') {
+      <div class="label">
+        Participant Names:
+      </div>
+
+      <div class="name-list-editor">
+        @for (name of namesList(); track $index) {
+          <div class="name-item">
+            <input
+              type="text"
+              [value]="name"
+              (input)="updateNameAtIndex($index, $any($event.target).value)"
+              class="name-input"
+              placeholder="Enter name"
+            />
+            <button
+              type="button"
+              (click)="removeNameAtIndex($index)"
+              class="remove-button"
+              [disabled]="namesList().length === 1"
+              aria-label="Remove name"
+            >
+              ×
+            </button>
+          </div>
+        }
+
+        <button
+          type="button"
+          (click)="addEmptyName()"
+          class="add-button"
+        >
+          + Add Name
+        </button>
+      </div>
+    }
+
+    @if (errorMessage()) {
+      <div id="error-message" class="error" role="alert">
+        {{ errorMessage() }}
+      </div>
+    }
+
+    <button
+      type="submit"
+      class="submit-button"
+    >
+      Start Race Setup
+    </button>
+  </form>
+</div>

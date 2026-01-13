@@ -1,0 +1,21 @@
+<div class="track-container" role="region" aria-label="Race track">
+  <div class="track-field">
+    <!-- Finish line -->
+    <div class="finish-line" aria-hidden="true"></div>
+
+    <!-- Horse lanes -->
+    <div class="lanes-container">
+      @for (horse of horses(); track horse.id) {
+        <div class="lane">
+          <app-horse [horse]="horse" [isRacing]="isRacing()" />
+        </div>
+      }
+    </div>
+
+    <!-- Track decorations -->
+    <div class="track-decorations" aria-hidden="true">
+      <div class="flag start-flag">🚩</div>
+      <div class="flag finish-flag">🏁</div>
+    </div>
+  </div>
+</div>
