@@ -16,10 +16,6 @@ export class HorseComponent {
     return (this.horse().position / this.trackLength()) * 100;
   });
 
-  protected readonly animationClass = computed(() => {
-    return this.isRacing() ? 'animate-gallop' : '';
-  });
-
   // Size scaling
   protected readonly sizeScale = computed(() => {
     const size = this.horse().appearance.body.size;
@@ -30,34 +26,29 @@ export class HorseComponent {
   protected readonly bodyWidth = computed(() => {
     const shape = this.horse().appearance.body.shape;
     switch (shape) {
-      case 'thin': return 14;
-      case 'athletic': return 16;
-      case 'muscular': return 18;
-      case 'chubby': return 20;
-      default: return 16;
+      case 'thin': return 17;
+      case 'athletic': return 19;
+      case 'muscular': return 20;
+      case 'chubby': return 22;
+      default: return 19;
     }
   });
 
   protected readonly bodyHeight = computed(() => {
     const shape = this.horse().appearance.body.shape;
     switch (shape) {
-      case 'thin': return 10;
+      case 'thin': return 11;
       case 'athletic': return 12;
-      case 'muscular': return 14;
-      case 'chubby': return 14;
+      case 'muscular': return 13;
+      case 'chubby': return 15;
       default: return 12;
     }
-  });
-
-  protected readonly neckLength = computed(() => {
-    const length = this.horse().appearance.body.neckLength;
-    return length === 'short' ? 8 : length === 'long' ? 14 : 11;
   });
 
   // Eye styling
   protected readonly eyeSize = computed(() => {
     const size = this.horse().appearance.face.eyeSize;
-    return size === 'small' ? 1.5 : size === 'large' ? 2.5 : 2;
+    return size === 'small' ? 3 : size === 'large' ? 4 : 3.5;
   });
 
   protected readonly eyeStyle = computed(() => {
@@ -90,12 +81,12 @@ export class HorseComponent {
   protected readonly manePath = computed(() => {
     const style = this.horse().appearance.face.maneStyle;
     switch (style) {
-      case 'short': return 'M48,20 Q50,18 52,20 Q50,22 48,20';
-      case 'flowing': return 'M48,20 Q52,15 54,18 Q52,22 50,25 Q48,23 48,20';
-      case 'braided': return 'M48,20 L50,18 L52,20 L50,22 L48,24';
-      case 'mohawk': return 'M48,15 Q50,12 52,15 L52,20 Q50,18 48,20 Z';
-      case 'wild': return 'M46,20 Q48,14 50,18 Q52,13 54,19 Q53,22 50,24 Q48,22 46,20';
-      default: return 'M48,20 Q50,18 52,20';
+      case 'short': return 'M47,23 Q50,17 54,23 Q51,25 47,23';
+      case 'flowing': return 'M45,23 Q51,13 58,18 Q56,27 50,29 Q46,28 45,23';
+      case 'braided': return 'M46,22 L50,17 L54,22 L50,25 L54,29 L49,28 Z';
+      case 'mohawk': return 'M46,21 Q49,13 52,21 Q55,13 58,21 L55,24 Q51,21 46,24 Z';
+      case 'wild': return 'M44,24 Q48,14 51,22 Q54,12 58,21 Q58,28 52,29 Q47,30 44,24';
+      default: return 'M47,23 Q50,17 54,23 Q51,25 47,23';
     }
   });
 

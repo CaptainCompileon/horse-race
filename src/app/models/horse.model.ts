@@ -4,6 +4,7 @@ export interface Horse {
   id: string;
   name: string;
   color: string;
+  coatColor: string;
   position: number;
   finishTime: number | null;
   rank: number | null;

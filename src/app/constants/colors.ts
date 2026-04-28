@@ -30,3 +30,36 @@ export const JOCKEY_COLORS = [
   '#9E9D24', // Olive
   '#6A1B9A', // Plum
 ];
+
+export const HORSE_COAT_COLORS = [
+  '#F9A8D4', // Cotton candy pink
+  '#FDE68A', // Buttercream
+  '#A7F3D0', // Mint cream
+  '#C4B5FD', // Lavender
+  '#BAE6FD', // Sky blue
+  '#FDBA74', // Peach
+  '#FECACA', // Strawberry milk
+  '#DDD6FE', // Lilac
+  '#BFDBFE', // Baby blue
+  '#BBF7D0', // Pistachio
+  '#FED7AA', // Apricot
+  '#E9D5FF', // Soft violet
+  '#FBCFE8', // Bubblegum
+  '#CCFBF1', // Aqua mint
+  '#FEF3C7', // Vanilla
+  '#D9F99D', // Lime sorbet
+  '#F5D0FE', // Orchid
+  '#C7D2FE', // Periwinkle
+  '#FDE2E2', // Blush
+  '#E0E7FF', // Moonbeam
+  '#FFE4B5', // Caramel cream
+  '#BFEFFF', // Powder cyan
+  '#FFD6E8', // Rose cream
+  '#D1FAE5', // Seafoam
+  '#FEE2E2', // Marshmallow pink
+  '#DBEAFE', // Cloud blue
+  '#FAE8FF', // Fairy pink
+  '#ECFCCB', // Pear cream
+  '#FFEFD5', // Papaya whip
+  '#EDE9FE', // Wisteria
+];

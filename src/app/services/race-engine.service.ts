@@ -1,7 +1,7 @@
 import { Injectable, signal, computed, inject, isDevMode } from '@angular/core';
 import { v4 as uuidv4 } from 'uuid';
 import { Horse, RaceState, RaceConfig } from '../models/horse.model';
-import { JOCKEY_COLORS } from '../constants/colors';
+import { HORSE_COAT_COLORS, JOCKEY_COLORS } from '../constants/colors';
 import { HorseAppearanceService } from './horse-appearance.service';
 import { StorageService } from './storage.service';
 
@@ -79,6 +79,7 @@ export class RaceEngineService {
         id: uuidv4(),
         name,
         color: JOCKEY_COLORS[index % JOCKEY_COLORS.length],
+        coatColor: HORSE_COAT_COLORS[index % HORSE_COAT_COLORS.length],
         position: 0,
         finishTime: null,
         rank: null,
