@@ -5,7 +5,6 @@ import { Horse } from '../../models/horse.model';
   selector: 'app-leaderboard',
   imports: [],
   templateUrl: './leaderboard.html',
-  styleUrl: './leaderboard.css',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class Leaderboard {

@@ -19,7 +19,6 @@ import { Results } from './results/results';
     Results
   ],
   templateUrl: './race.html',
-  styleUrl: './race.css',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class Race {

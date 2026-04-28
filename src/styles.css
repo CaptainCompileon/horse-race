@@ -1,3 +1,55 @@
 /* You can add global styles to this file, and also import other style files */
 
 @import "tailwindcss";
+
+@keyframes gallop {
+  0% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-2px) rotate(-1deg); }
+  50% { transform: translateY(0) rotate(0deg); }
+  75% { transform: translateY(-2px) rotate(1deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+
+@keyframes leg-move {
+  0%, 100% {
+    transform: rotate(0deg);
+    transform-origin: top center;
+  }
+  50% {
+    transform: rotate(-10deg);
+    transform-origin: top center;
+  }
+}
+
+@keyframes podium-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+.animate-gallop {
+  animation: gallop 0.4s steps(4) infinite;
+}
+
+.animate-gallop .leg-1 {
+  animation: leg-move 0.4s ease-in-out infinite;
+  animation-delay: 0s;
+}
+
+.animate-gallop .leg-2 {
+  animation: leg-move 0.4s ease-in-out infinite;
+  animation-delay: 0.1s;
+}
+
+.animate-gallop .leg-3 {
+  animation: leg-move 0.4s ease-in-out infinite;
+  animation-delay: 0.2s;
+}
+
+.animate-gallop .leg-4 {
+  animation: leg-move 0.4s ease-in-out infinite;
+  animation-delay: 0.3s;
+}
+
+.animate-podium-bounce {
+  animation: podium-bounce 0.5s ease-in-out;
+}

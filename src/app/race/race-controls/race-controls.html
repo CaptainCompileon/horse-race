@@ -1,25 +1,25 @@
-<div class="controls-container">
-  <div class="controls-left">
+<div class="flex flex-col gap-3 rounded-lg bg-white/95 p-4 shadow-[0_2px_8px_rgba(0,0,0,0.1)] lg:flex-row lg:items-center lg:justify-between">
+  <div class="flex flex-1 flex-wrap gap-2">
     <button
       type="button"
-      class="icon-button"
+      class="flex h-10 w-10 items-center justify-center rounded-md bg-white p-2 shadow-sm transition hover:scale-105 hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2"
       (click)="handleToggleSound()"
       [attr.aria-label]="soundEnabled() ? 'Mute sounds' : 'Unmute sounds'"
       title="Toggle sound"
     >
       @if (soundEnabled()) {
-        <svg class="icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <svg class="h-6 w-6 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
         </svg>
       } @else {
-        <svg class="icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <svg class="h-6 w-6 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
         </svg>
       }
     </button>
 
     <select
-      class="sound-selector"
+      class="cursor-pointer rounded-md border-2 border-gray-300 bg-white px-3 py-2 text-sm font-medium text-gray-700 shadow-sm transition hover:border-gray-400 hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:opacity-50"
       [value]="selectedGallopSound()"
       (change)="handleGallopSoundChange($any($event.target).value)"
       [disabled]="!soundEnabled()"
@@ -39,7 +39,7 @@
         step="1"
         inputmode="numeric"
         list="race-length-options"
-        class="race-length-selector"
+        class="mr-0 w-28 rounded-md border-2 border-gray-300 bg-white px-3 py-2 text-sm font-medium text-gray-700 shadow-sm transition hover:border-gray-400 hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:opacity-50 lg:mr-4"
         [value]="raceLengthSeconds()"
         [disabled]="raceState() !== 'ready'"
         (input)="handleRaceLengthChange($any($event.target).value)"
@@ -55,11 +55,11 @@
     }
   </div>
 
-  <div class="controls-center">
+  <div class="flex justify-center gap-3">
     @if (raceState() === 'ready') {
       <button
         type="button"
-        class="primary-button start-button"
+        class="rounded-lg bg-emerald-500 px-8 py-3 text-lg font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-emerald-600 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2"
         (click)="handleStart()"
         aria-label="Start race"
       >
@@ -70,7 +70,7 @@
     @if (raceState() === 'racing') {
       <button
         type="button"
-        class="secondary-button"
+        class="rounded-lg border-2 border-gray-300 bg-white px-8 py-3 text-base font-semibold text-gray-700 shadow-sm transition hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400 focus-visible:ring-offset-2"
         (click)="handlePause()"
         aria-label="Pause race"
       >
@@ -81,7 +81,7 @@
     @if (raceState() === 'paused') {
       <button
         type="button"
-        class="primary-button"
+        class="rounded-lg bg-emerald-500 px-8 py-3 text-base font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-emerald-600 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2"
         (click)="handleResume()"
         aria-label="Resume race"
       >
@@ -92,7 +92,7 @@
     @if (raceState() !== 'setup' && raceState() !== 'racing') {
       <button
         type="button"
-        class="secondary-button clear-button"
+        class="rounded-lg border-2 border-red-600 bg-white px-8 py-3 text-base font-semibold text-red-600 shadow-sm transition hover:bg-red-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 focus-visible:ring-offset-2"
         (click)="handleClear()"
         aria-label="Clear race"
       >
@@ -101,5 +101,5 @@
     }
   </div>
 
-  <div class="controls-right"></div>
+  <div class="hidden flex-1 lg:block"></div>
 </div>

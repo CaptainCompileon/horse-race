@@ -5,7 +5,6 @@ import { Horse } from '../../models/horse.model';
   selector: 'app-results',
   imports: [],
   templateUrl: './results.html',
-  styleUrl: './results.css',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class Results {

@@ -5,7 +5,6 @@ import { RaceState } from '../../models/horse.model';
   selector: 'app-race-controls',
   imports: [],
   templateUrl: './race-controls.html',
-  styleUrl: './race-controls.css',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class RaceControls {

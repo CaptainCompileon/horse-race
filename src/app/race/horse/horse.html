@@ -1,11 +1,11 @@
 <div
-  class="horse-container"
+  class="absolute top-1/2 z-10 -translate-y-1/2 transition-[left] duration-100 ease-linear"
   [style.left.%]="leftPosition()"
   [attr.aria-label]="horse().name + ' at position ' + horse().position"
 >
-  <div class="horse-wrapper" [class]="animationClass()" [style.transform]="'scale(' + sizeScale() + ')'">
+  <div class="relative h-20 w-20" [class]="animationClass()" [style.transform]="'scale(' + sizeScale() + ')'">
     <!-- Detailed SVG horse -->
-    <svg class="horse-svg" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <svg class="h-full w-full [filter:drop-shadow(2px_2px_4px_rgba(0,0,0,0.2))]" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <!-- Pattern definitions for non-solid coats -->
         @if (hasPattern()) {
@@ -252,5 +252,5 @@
   </div>
 
   <!-- Name label -->
-  <div class="horse-name">{{ horse().name }}</div>
+  <div class="pointer-events-none absolute -top-6 left-1/2 -translate-x-1/2 whitespace-nowrap rounded bg-white/95 px-2 py-1 text-xs font-semibold shadow-sm">{{ horse().name }}</div>
 </div>

@@ -1,4 +1,4 @@
-<div class="race-page">
+<div class="min-h-screen bg-gradient-to-b from-blue-100 to-sky-100 p-2 md:p-4">
   <!-- Setup Phase -->
   @if (raceEngine.isSetup()) {
     <app-setup-form (namesSubmitted)="handleNamesSubmitted($event)" />
@@ -6,9 +6,9 @@
 
   <!-- Race Phase -->
   @if (!raceEngine.isSetup() && !raceEngine.isFinished()) {
-    <div class="race-layout">
+    <div class="mx-auto max-w-[1600px]">
       <!-- Header Section -->
-      <div class="race-header">
+      <div class="mb-4 flex flex-col gap-4 md:mb-6">
         <app-race-controls
           [raceState]="raceEngine.raceState()"
           [soundEnabled]="soundService.soundEnabled()"
@@ -30,9 +30,9 @@
       </div>
 
       <!-- Main Content -->
-      <div class="race-content">
+      <div class="grid items-start gap-4 xl:grid-cols-[1fr_350px] xl:gap-6">
         <!-- Race Track -->
-        <div class="track-section">
+        <div class="min-h-[400px]">
           <app-race-track
             [horses]="raceEngine.horses()"
             [isRacing]="raceEngine.isRacing()"
@@ -41,16 +41,16 @@
         </div>
 
         <!-- Leaderboard Sidebar -->
-        <div class="leaderboard-section">
+        <div class="flex flex-col gap-4 xl:sticky xl:top-4">
           <app-leaderboard
             [horses]="raceEngine.leaderboard()"
             [finishLinePosition]="raceEngine.finishLinePosition()"
           />
 
-          <div class="race-stats">
-            <div class="stat-item">
-              <span class="stat-label">Finished:</span>
-              <span class="stat-value">
+          <div class="rounded-lg bg-white p-4 shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-gray-500">Finished:</span>
+              <span class="text-lg font-bold text-gray-800">
                 {{ raceEngine.finishedHorses() }} / {{ raceEngine.horses().length }}
               </span>
             </div>

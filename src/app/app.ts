@@ -5,6 +5,8 @@ import { Race } from './race/race';
   selector: 'app-root',
   imports: [Race],
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  host: {
+    class: 'block min-h-screen w-full'
+  }
 })
 export class App {}

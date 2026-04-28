@@ -1,34 +1,43 @@
-<div class="leaderboard-container" role="region" aria-label="Leaderboard">
-  <h2 class="leaderboard-title">Live Leaderboard</h2>
+<div class="rounded-lg bg-white p-4 shadow-md md:p-6" role="region" aria-label="Leaderboard">
+  <h2 class="mb-4 text-center text-2xl font-bold text-gray-800 md:text-xl">Live Leaderboard</h2>
 
-  <div class="leaderboard-list">
+  <div class="flex flex-col gap-3">
     @for (horse of topHorses(); track horse.id; let index = $index) {
       <div
-        class="leaderboard-item"
-        [class.finished]="horse.finishTime !== null"
-        [class.first-place]="index === 0"
-        [class.second-place]="index === 1"
-        [class.third-place]="index === 2"
+        class="flex items-center gap-4 rounded-lg border-2 border-transparent bg-gray-50 p-3 transition"
+        [class.bg-green-50]="horse.finishTime !== null"
+        [class.border-green-300]="horse.finishTime !== null"
+        [class.bg-gradient-to-br]="index < 3"
+        [class.from-amber-100]="index === 0"
+        [class.to-amber-200]="index === 0"
+        [class.border-amber-400]="index === 0"
+        [class.shadow-md]="index === 0"
+        [class.from-gray-200]="index === 1"
+        [class.to-gray-300]="index === 1"
+        [class.border-gray-400]="index === 1"
+        [class.from-orange-200]="index === 2"
+        [class.to-orange-300]="index === 2"
+        [class.border-orange-400]="index === 2"
       >
-        <div class="rank-badge" [style.background-color]="horse.color">
+        <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-base font-bold text-white shadow-sm md:h-10 md:w-10 md:text-lg" [style.background-color]="horse.color">
           {{ index + 1 }}
         </div>
 
-        <div class="horse-info">
-          <div class="horse-name">{{ horse.name }}</div>
-          <div class="progress-bar">
+        <div class="min-w-0 flex-1">
+          <div class="mb-1 truncate text-sm font-semibold text-gray-800 md:text-base">{{ horse.name }}</div>
+          <div class="h-2 overflow-hidden rounded bg-gray-200">
             <div
-              class="progress-fill"
+              class="h-full rounded transition-[width] duration-100 ease-linear"
               [style.width.%]="getProgress(horse.position)"
               [style.background-color]="horse.color"
             ></div>
           </div>
         </div>
 
-        <div class="horse-stats">
+        <div class="flex shrink-0 flex-col items-end gap-1">
           @if (horse.finishTime !== null) {
-            <div class="finish-time">{{ formatTime(horse.finishTime) }}</div>
-            <div class="finished-badge">✓</div>
+            <div class="font-mono text-sm font-semibold text-emerald-600">{{ formatTime(horse.finishTime) }}</div>
+            <div class="text-xl text-emerald-500">✓</div>
           }
         </div>
       </div>
@@ -36,7 +45,7 @@
   </div>
 
   @if (horses().length > 5) {
-    <div class="more-horses">
+    <div class="mt-4 text-center text-sm italic text-gray-500">
       And {{ horses().length - 5 }} more...
     </div>
   }

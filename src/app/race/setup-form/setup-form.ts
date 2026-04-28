@@ -8,7 +8,6 @@ type EditorMode = 'textarea' | 'list';
   selector: 'app-setup-form',
   imports: [FormsModule],
   templateUrl: './setup-form.html',
-  styleUrl: './setup-form.css',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class SetupForm {

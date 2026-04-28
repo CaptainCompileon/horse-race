@@ -1,13 +1,13 @@
-<div class="setup-form-container">
-  <h1 class="title">Horse Racing Game</h1>
-  <p class="subtitle">Enter 2-30 colleague names to race</p>
+<div class="mx-auto max-w-3xl p-4 md:p-8">
+  <h1 class="mb-2 text-center text-4xl font-bold text-gray-800 md:text-5xl">Horse Racing Game</h1>
+  <p class="mb-8 text-center text-lg text-gray-500">Enter 2-30 colleague names to race</p>
 
-  <form (ngSubmit)="handleSubmit()" class="form">
+  <form (ngSubmit)="handleSubmit()" class="flex flex-col gap-4">
     <!-- Quick Actions -->
-    <div class="quick-actions">
+    <div class="mb-2 flex flex-wrap gap-2">
       <button
         type="button"
-        class="action-button"
+        class="cursor-pointer rounded-md border border-gray-300 bg-gray-100 px-4 py-2 text-sm font-medium text-gray-700 transition hover:border-gray-400 hover:bg-gray-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
         [disabled]="!hasLastNames()"
         (click)="handleLoadLastNames()"
       >
@@ -16,25 +16,25 @@
 
       <button
         type="button"
-        class="action-button"
+        class="cursor-pointer rounded-md border border-gray-300 bg-gray-100 px-4 py-2 text-sm font-medium text-gray-700 transition hover:border-gray-400 hover:bg-gray-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2"
         (click)="handleExportNames()"
       >
         Export Names
       </button>
 
-      <label class="action-button file-input-label">
+      <label class="relative inline-block cursor-pointer rounded-md border border-gray-300 bg-gray-100 px-4 py-2 text-sm font-medium text-gray-700 transition hover:border-gray-400 hover:bg-gray-200 focus-within:ring-2 focus-within:ring-blue-400 focus-within:ring-offset-2">
         Import Names
         <input
           type="file"
           accept=".json"
           (change)="handleImportNames($event)"
-          class="file-input"
+          class="absolute h-px w-px -z-10 overflow-hidden opacity-0"
         />
       </label>
 
       <button
         type="button"
-        class="action-button"
+        class="cursor-pointer rounded-md border border-gray-300 bg-gray-100 px-4 py-2 text-sm font-medium text-gray-700 transition hover:border-gray-400 hover:bg-gray-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2"
         (click)="toggleEditorMode()"
       >
         @if (editorMode() === 'textarea') {
@@ -47,7 +47,7 @@
 
     <!-- Editor Mode: Textarea -->
     @if (editorMode() === 'textarea') {
-      <label for="names-input" class="label">
+      <label for="names-input" class="text-base font-semibold text-gray-700">
         Participant Names (one per line):
       </label>
 
@@ -55,7 +55,7 @@
         id="names-input"
         [value]="namesInput()"
         (input)="updateNames($any($event.target).value)"
-        class="textarea"
+        class="w-full resize-y rounded-lg border-2 border-gray-300 px-3 py-3 text-base transition focus-visible:border-blue-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-200"
         rows="10"
         placeholder="Alice&#10;Bob&#10;Charlie&#10;Diana"
         aria-required="true"
@@ -65,24 +65,24 @@
 
     <!-- Editor Mode: List -->
     @if (editorMode() === 'list') {
-      <div class="label">
+      <div class="text-base font-semibold text-gray-700">
         Participant Names:
       </div>
 
-      <div class="name-list-editor">
+      <div class="flex max-h-[400px] flex-col gap-2 overflow-y-auto rounded-lg border-2 border-gray-300 p-2">
         @for (name of namesList(); track $index) {
-          <div class="name-item">
+          <div class="flex items-center gap-2">
             <input
               type="text"
               [value]="name"
               (input)="updateNameAtIndex($index, $any($event.target).value)"
-              class="name-input"
+               class="flex-1 rounded-md border border-gray-300 px-2 py-2 text-base transition focus-visible:border-blue-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-200"
               placeholder="Enter name"
             />
             <button
               type="button"
               (click)="removeNameAtIndex($index)"
-              class="remove-button"
+               class="h-8 w-8 cursor-pointer rounded-md border border-red-300 bg-red-100 p-0 text-2xl leading-none font-bold text-red-600 transition hover:border-red-400 hover:bg-red-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-200 disabled:cursor-not-allowed disabled:opacity-50"
               [disabled]="namesList().length === 1"
               aria-label="Remove name"
             >
@@ -94,7 +94,7 @@
         <button
           type="button"
           (click)="addEmptyName()"
-          class="add-button"
+          class="self-start cursor-pointer rounded-md border border-emerald-300 bg-emerald-100 px-4 py-2 text-sm font-medium text-emerald-700 transition hover:border-emerald-400 hover:bg-emerald-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-200"
         >
           + Add Name
         </button>
@@ -102,14 +102,14 @@
     }
 
     @if (errorMessage()) {
-      <div id="error-message" class="error" role="alert">
+      <div id="error-message" class="rounded-lg border border-red-300 bg-red-100 px-3 py-3 text-sm text-red-800" role="alert">
         {{ errorMessage() }}
       </div>
     }
 
     <button
       type="submit"
-      class="submit-button"
+      class="cursor-pointer rounded-lg border-0 bg-blue-500 px-8 py-4 text-lg font-semibold text-white transition hover:bg-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-gray-400"
     >
       Start Race Setup
     </button>

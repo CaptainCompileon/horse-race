@@ -5,7 +5,6 @@ import { Horse } from '../../models/horse.model';
   selector: 'app-horse',
   imports: [],
   templateUrl: './horse.html',
-  styleUrl: './horse.css',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class HorseComponent {
@@ -18,7 +17,7 @@ export class HorseComponent {
   });
 
   protected readonly animationClass = computed(() => {
-    return this.isRacing() ? 'galloping' : '';
+    return this.isRacing() ? 'animate-gallop' : '';
   });
 
   // Size scaling

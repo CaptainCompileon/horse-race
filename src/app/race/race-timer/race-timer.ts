@@ -4,7 +4,6 @@ import { Component, input, computed, ChangeDetectionStrategy } from '@angular/co
   selector: 'app-race-timer',
   imports: [],
   templateUrl: './race-timer.html',
-  styleUrl: './race-timer.css',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class RaceTimer {

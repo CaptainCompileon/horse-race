@@ -1,77 +1,79 @@
-<div class="results-container" role="region" aria-label="Race results">
-  <div class="results-header">
-    <h2 class="results-title">Race Finished!</h2>
-    <p class="results-subtitle">Final Results</p>
+<div class="mx-auto max-w-6xl p-4 md:p-8" role="region" aria-label="Race results">
+  <div class="mb-8 text-center">
+    <h2 class="mb-2 text-4xl font-bold text-gray-800 md:text-5xl">Race Finished!</h2>
+    <p class="text-xl text-gray-500">Final Results</p>
   </div>
 
-  <div class="results-podium">
+  <div class="mb-8 flex flex-col items-center gap-4 p-4 md:flex-row md:items-end md:justify-center md:p-8">
     @if (horses()[1]) {
-      <div class="podium-place second-place">
-        <div class="medal">🥈</div>
-        <div class="podium-name">{{ horses()[1].name }}</div>
-        <div class="podium-time">{{ formatTime(horses()[1].finishTime) }}</div>
-        <div class="podium-stand stand-2">2</div>
+      <div class="flex w-full flex-col items-center gap-2 md:w-auto">
+        <div class="animate-podium-bounce text-5xl">🥈</div>
+        <div class="max-w-37.5 text-center font-semibold text-gray-800">{{ horses()[1].name }}</div>
+        <div class="font-mono text-sm text-gray-500">{{ formatTime(horses()[1].finishTime) }}</div>
+        <div class="mt-4 flex h-30 w-30 items-center justify-center rounded-t-lg bg-linear-to-br from-gray-400 to-gray-600 text-3xl font-bold text-white">2</div>
       </div>
     }
 
     @if (horses()[0]) {
-      <div class="podium-place first-place">
-        <div class="medal">🥇</div>
-        <div class="podium-name">{{ horses()[0].name }}</div>
-        <div class="podium-time">{{ formatTime(horses()[0].finishTime) }}</div>
-        <div class="podium-stand stand-1">1</div>
+      <div class="flex w-full flex-col items-center gap-2 md:w-auto">
+        <div class="animate-podium-bounce text-5xl">🥇</div>
+        <div class="max-w-37.5 text-center font-semibold text-gray-800">{{ horses()[0].name }}</div>
+        <div class="font-mono text-sm text-gray-500">{{ formatTime(horses()[0].finishTime) }}</div>
+        <div class="mt-4 flex h-37.5 w-30 items-center justify-center rounded-t-lg bg-linear-to-br from-amber-400 to-amber-600 text-3xl font-bold text-white">1</div>
       </div>
     }
 
     @if (horses()[2]) {
-      <div class="podium-place third-place">
-        <div class="medal">🥉</div>
-        <div class="podium-name">{{ horses()[2].name }}</div>
-        <div class="podium-time">{{ formatTime(horses()[2].finishTime) }}</div>
-        <div class="podium-stand stand-3">3</div>
+      <div class="flex w-full flex-col items-center gap-2 md:w-auto">
+        <div class="animate-podium-bounce text-5xl">🥉</div>
+        <div class="max-w-37.5 text-center font-semibold text-gray-800">{{ horses()[2].name }}</div>
+        <div class="font-mono text-sm text-gray-500">{{ formatTime(horses()[2].finishTime) }}</div>
+        <div class="mt-4 flex h-22.5 w-30 items-center justify-center rounded-t-lg bg-linear-to-br from-orange-400 to-orange-500 text-3xl font-bold text-white">3</div>
       </div>
     }
   </div>
 
-  <div class="winner-announcement">
-    <p class="announcement-text">
+  <div class="mb-8 rounded-lg border-2 border-amber-400 bg-linear-to-br from-amber-100 to-amber-200 p-6 text-center shadow-md">
+    <p class="m-0 text-xl text-amber-800">
       🎉 <strong>{{ horses()[0]?.name }}</strong> will be the next moderator! 🎉
     </p>
   </div>
 
-  <div class="results-list">
-    <h3 class="list-title">Complete Results</h3>
+  <div class="mb-8 rounded-lg bg-white p-6 shadow-md">
+    <h3 class="mb-4 text-2xl font-bold text-gray-800">Complete Results</h3>
 
-    <table class="results-table">
-      <thead>
+    <table class="w-full border-collapse text-sm md:text-base">
+      <thead class="border-b-2 border-gray-300 bg-gray-100">
         <tr>
-          <th>Rank</th>
-          <th>Name</th>
-          <th>Time</th>
+          <th class="p-3 text-left font-semibold text-gray-700">Rank</th>
+          <th class="p-3 text-left font-semibold text-gray-700">Name</th>
+          <th class="p-3 text-left font-semibold text-gray-700">Time</th>
         </tr>
       </thead>
       <tbody>
         @for (horse of horses(); track horse.id) {
-          <tr [class.winner-row]="horse.rank === 1">
-            <td class="rank-cell">
-              <span class="rank-number">{{ horse.rank }}</span>
-              <span class="medal-small">{{ getMedalEmoji(horse.rank) }}</span>
+          <tr class="border-b border-gray-200 transition hover:bg-gray-50" [class.bg-amber-100]="horse.rank === 1">
+            <td class="w-20 p-3 font-semibold text-gray-800">
+              <span class="mr-2">{{ horse.rank }}</span>
+              <span class="text-xl">{{ getMedalEmoji(horse.rank) }}</span>
             </td>
-            <td class="name-cell">
-              <span class="color-indicator" [style.background-color]="horse.color"></span>
+            <td class="p-3">
+              <span class="inline-flex items-center gap-2">
+                <span class="h-4 w-4 rounded-full shadow-sm" [style.background-color]="horse.color"></span>
               {{ horse.name }}
+              </span>
             </td>
-            <td class="time-cell">{{ formatTime(horse.finishTime) }}</td>
+            <td class="p-3 font-mono font-semibold text-emerald-600">{{ formatTime(horse.finishTime) }}</td>
           </tr>
         }
       </tbody>
     </table>
   </div>
 
-  <div class="results-actions">
+  <div class="mb-8 flex flex-col justify-center gap-4 md:flex-row">
     <button
       type="button"
-      class="action-button primary"
+      class="cursor-pointer rounded-lg bg-blue-500 px-8 py-4 text-lg font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-blue-600 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2"
       (click)="handleReplay()"
       aria-label="Replay with same participants"
     >
@@ -80,7 +82,7 @@
 
     <button
       type="button"
-      class="action-button secondary"
+      class="cursor-pointer rounded-lg border-2 border-gray-300 bg-white px-8 py-4 text-lg font-semibold text-gray-700 shadow-sm transition hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400 focus-visible:ring-offset-2"
       (click)="handleNewRace()"
       aria-label="Start new race with different participants"
     >
