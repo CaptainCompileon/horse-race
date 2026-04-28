@@ -14,12 +14,16 @@
           [soundEnabled]="soundService.soundEnabled()"
           [selectedGallopSound]="soundService.selectedGallopSound()"
           [availableGallopSounds]="soundService.availableGallopSounds()"
+          [showRaceLengthPicker]="isDevMode"
+          [raceLengthSeconds]="raceEngine.selectedRaceLengthSeconds()"
+          [raceLengthOptions]="raceLengthOptions"
           (start)="handleStart()"
           (pause)="handlePause()"
           (resume)="handleResume()"
           (clear)="handleClear()"
           (toggleSound)="handleToggleSound()"
           (gallopSoundChange)="handleGallopSoundChange($event)"
+          (raceLengthChange)="handleRaceLengthChange($event)"
         />
 
         <app-race-timer [elapsedTime]="raceEngine.elapsedTime()" />
@@ -32,12 +36,16 @@
           <app-race-track
             [horses]="raceEngine.horses()"
             [isRacing]="raceEngine.isRacing()"
+            [trackLength]="raceEngine.trackLength()"
           />
         </div>
 
         <!-- Leaderboard Sidebar -->
         <div class="leaderboard-section">
-          <app-leaderboard [horses]="raceEngine.leaderboard()" />
+          <app-leaderboard
+            [horses]="raceEngine.leaderboard()"
+            [finishLinePosition]="raceEngine.finishLinePosition()"
+          />
 
           <div class="race-stats">
             <div class="stat-item">

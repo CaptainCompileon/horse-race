@@ -13,6 +13,9 @@ export class RaceControls {
   readonly soundEnabled = input.required<boolean>();
   readonly selectedGallopSound = input.required<string | 'random'>();
   readonly availableGallopSounds = input.required<string[]>();
+  readonly showRaceLengthPicker = input<boolean>(false);
+  readonly raceLengthSeconds = input<number>(30);
+  readonly raceLengthOptions = input<number[]>([5, 15, 30, 60, 90]);
 
   readonly start = output<void>();
   readonly pause = output<void>();
@@ -20,6 +23,7 @@ export class RaceControls {
   readonly clear = output<void>();
   readonly toggleSound = output<void>();
   readonly gallopSoundChange = output<string | 'random'>();
+  readonly raceLengthChange = output<number>();
 
   protected handleStart(): void {
     this.start.emit();
@@ -43,5 +47,14 @@ export class RaceControls {
 
   protected handleGallopSoundChange(value: string): void {
     this.gallopSoundChange.emit(value as string | 'random');
+  }
+
+  protected handleRaceLengthChange(value: string): void {
+    const parsedValue = Number(value);
+    if (!Number.isInteger(parsedValue) || parsedValue < 1) {
+      return;
+    }
+
+    this.raceLengthChange.emit(parsedValue);
   }
 }

@@ -1,4 +1,4 @@
-import { Component, inject, effect, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject, effect, ChangeDetectionStrategy, isDevMode } from '@angular/core';
 import { RaceEngineService } from '../services/race-engine.service';
 import { SoundService } from '../services/sound.service';
 import { SetupForm } from './setup-form/setup-form';
@@ -23,6 +23,8 @@ import { Results } from './results/results';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class Race {
+  protected readonly isDevMode = isDevMode();
+  protected readonly raceLengthOptions = [5, 15, 30, 60, 90];
   protected readonly raceEngine = inject(RaceEngineService);
   protected readonly soundService = inject(SoundService);
 
@@ -72,6 +74,10 @@ export class Race {
 
   protected handleGallopSoundChange(selection: string | 'random'): void {
     this.soundService.setGallopSound(selection);
+  }
+
+  protected handleRaceLengthChange(seconds: number): void {
+    this.raceEngine.setRaceLengthSeconds(seconds);
   }
 
   protected handleReplay(): void {

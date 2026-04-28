@@ -11,9 +11,10 @@ import { Horse } from '../../models/horse.model';
 export class HorseComponent {
   readonly horse = input.required<Horse>();
   readonly isRacing = input.required<boolean>();
+  readonly trackLength = input.required<number>();
 
   protected readonly leftPosition = computed(() => {
-    return (this.horse().position / 1000) * 100;
+    return (this.horse().position / this.trackLength()) * 100;
   });
 
   protected readonly animationClass = computed(() => {

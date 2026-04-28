@@ -12,4 +12,5 @@ import { HorseComponent } from '../horse/horse';
 export class RaceTrack {
   readonly horses = input.required<Horse[]>();
   readonly isRacing = input.required<boolean>();
+  readonly trackLength = input.required<number>();
 }

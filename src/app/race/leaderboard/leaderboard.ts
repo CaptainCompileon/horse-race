@@ -10,6 +10,7 @@ import { Horse } from '../../models/horse.model';
 })
 export class Leaderboard {
   readonly horses = input.required<Horse[]>();
+  readonly finishLinePosition = input.required<number>();
 
   protected readonly topHorses = computed(() => {
     return this.horses().slice(0, 5);
@@ -30,6 +31,6 @@ export class Leaderboard {
   }
 
   protected getProgress(position: number): number {
-    return Math.min((position / 1000) * 100, 100);
+    return Math.min((position / this.finishLinePosition()) * 100, 100);
   }
 }

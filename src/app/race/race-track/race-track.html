@@ -7,7 +7,7 @@
     <div class="lanes-container">
       @for (horse of horses(); track horse.id) {
         <div class="lane">
-          <app-horse [horse]="horse" [isRacing]="isRacing()" />
+          <app-horse [horse]="horse" [isRacing]="isRacing()" [trackLength]="trackLength()" />
         </div>
       }
     </div>

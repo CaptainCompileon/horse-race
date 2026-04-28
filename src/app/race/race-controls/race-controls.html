@@ -30,6 +30,29 @@
         <option [value]="sound">{{ sound }}</option>
       }
     </select>
+
+    @if (showRaceLengthPicker()) {
+      <input
+        id="race-length-seconds"
+        type="number"
+        min="1"
+        step="1"
+        inputmode="numeric"
+        list="race-length-options"
+        class="race-length-selector"
+        [value]="raceLengthSeconds()"
+        [disabled]="raceState() !== 'ready'"
+        (input)="handleRaceLengthChange($any($event.target).value)"
+        aria-label="Race length in seconds"
+        title="Race length in seconds"
+      />
+
+      <datalist id="race-length-options">
+        @for (option of raceLengthOptions(); track option) {
+          <option [value]="option"></option>
+        }
+      </datalist>
+    }
   </div>
 
   <div class="controls-center">

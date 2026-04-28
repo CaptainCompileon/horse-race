@@ -1,4 +1,4 @@
-import { Injectable, signal, computed, inject } from '@angular/core';
+import { Injectable, signal, computed, inject, isDevMode } from '@angular/core';
 import { v4 as uuidv4 } from 'uuid';
 import { Horse, RaceState, RaceConfig } from '../models/horse.model';
 import { JOCKEY_COLORS } from '../constants/colors';
@@ -9,24 +9,29 @@ import { StorageService } from './storage.service';
   providedIn: 'root'
 })
 export class RaceEngineService {
+  private readonly devMode = isDevMode();
   private readonly appearanceService = inject(HorseAppearanceService);
   private readonly storageService = inject(StorageService);
+  private readonly defaultFinishLinePosition = 960;
   private readonly config: RaceConfig = {
     trackLength: 1000,
-    finishLinePosition: 960,  // Finish detection at 96% of track
-    maxPosition: 1020,         // Horses continue past finish to 102%
+    finishLinePosition: 960,
     updateInterval: 100,
     minSteps: 1,
     maxSteps: 6
   };
 
   private intervalId: number | null = null;
+  private currentRaceLengthSeconds: number | undefined = this.devMode ? 30 : undefined;
 
   readonly horses = signal<Horse[]>([]);
   readonly raceState = signal<RaceState>('setup');
   readonly raceStartTime = signal<number | null>(null);
   readonly raceEndTime = signal<number | null>(null);
   readonly elapsedTime = signal<number>(0);
+  readonly trackLength = signal<number>(this.config.trackLength);
+  readonly finishLinePosition = signal<number>(this.config.finishLinePosition);
+  readonly selectedRaceLengthSeconds = signal<number>(this.currentRaceLengthSeconds ?? 30);
 
   readonly isSetup = computed(() => this.raceState() === 'setup');
   readonly isReady = computed(() => this.raceState() === 'ready');
@@ -49,7 +54,17 @@ export class RaceEngineService {
     this.horses().filter(h => h.finishTime !== null).length
   );
 
-  initializeRace(names: string[]): void {
+  initializeRace(names: string[], raceLengthSeconds?: number): void {
+    const selectedRaceLengthSeconds = raceLengthSeconds ?? this.currentRaceLengthSeconds;
+    this.currentRaceLengthSeconds = selectedRaceLengthSeconds;
+
+    const finishLinePosition = selectedRaceLengthSeconds === undefined
+      ? this.defaultFinishLinePosition
+      : this.getFinishLinePositionForDuration(selectedRaceLengthSeconds);
+
+    this.finishLinePosition.set(finishLinePosition);
+    this.trackLength.set(Math.ceil(finishLinePosition / 0.96));
+
     const horses: Horse[] = names.map((name, index) => {
       // Try to load saved appearance, otherwise generate random
       const savedAppearance = this.storageService.getAppearance(name);
@@ -115,12 +130,28 @@ export class RaceEngineService {
     this.raceStartTime.set(null);
     this.raceEndTime.set(null);
     this.elapsedTime.set(0);
+    this.currentRaceLengthSeconds = this.devMode ? this.selectedRaceLengthSeconds() : undefined;
+  }
+
+  setRaceLengthSeconds(seconds: number): void {
+    if (!this.devMode || !Number.isInteger(seconds) || seconds < 1) {
+      return;
+    }
+
+    this.selectedRaceLengthSeconds.set(seconds);
+    this.currentRaceLengthSeconds = seconds;
+
+    if (this.raceState() === 'ready') {
+      this.finishLinePosition.set(this.getFinishLinePositionForDuration(seconds));
+      this.trackLength.set(Math.ceil(this.finishLinePosition() / 0.96));
+    }
   }
 
   replayRace(): void {
     const currentNames = this.horses().map(h => h.name);
+    const currentRaceLengthSeconds = this.currentRaceLengthSeconds;
     this.stopRaceLoop();
-    this.initializeRace(currentNames);
+    this.initializeRace(currentNames, currentRaceLengthSeconds);
   }
 
   private startRaceLoop(): void {
@@ -140,21 +171,21 @@ export class RaceEngineService {
     const startTime = this.raceStartTime();
     if (startTime === null) return;
 
-    this.elapsedTime.set(Date.now() - startTime);
+    const elapsedTime = Date.now() - startTime;
+    this.elapsedTime.set(elapsedTime);
 
     const horses = this.horses();
+    const finishLinePosition = this.finishLinePosition();
+    const finishedCount = horses.filter(horse => horse.finishTime !== null).length;
+    let nextRank = finishedCount + 1;
 
     const updatedHorses = horses.map(horse => {
-      // If finished, continue moving slowly to maxPosition
+      // Finished horses stay at finish line
       if (horse.finishTime !== null) {
-        if (horse.position < this.config.maxPosition) {
-          const slowSteps = Math.floor(Math.random() * 2) + 1; // 1-2 steps
-          return {
-            ...horse,
-            position: Math.min(horse.position + slowSteps, this.config.maxPosition)
-          };
-        }
-        return horse; // Stopped at maxPosition
+        return {
+          ...horse,
+          position: Math.min(horse.position, finishLinePosition - 10)
+        };
       }
 
       // Normal racing movement
@@ -164,14 +195,14 @@ export class RaceEngineService {
       let finishTime: number | null = horse.finishTime;
       let rank: number | null = horse.rank;
 
-      // Detect finish at finishLinePosition (not trackLength)
-      if (newPosition >= this.config.finishLinePosition && finishTime === null) {
-        finishTime = this.elapsedTime();
-        rank = this.getNextRank();
+      // Detect finish at finishLinePosition
+      if (newPosition >= finishLinePosition && finishTime === null) {
+        finishTime = elapsedTime;
+        rank = nextRank;
+        nextRank += 1;
       }
 
-      // Allow position to exceed finish line up to maxPosition
-      const cappedPosition = Math.min(newPosition, this.config.maxPosition);
+      const cappedPosition = Math.min(newPosition, finishLinePosition);
 
       return {
         ...horse,
@@ -183,23 +214,24 @@ export class RaceEngineService {
 
     this.horses.set(updatedHorses);
 
-    // Race ends when all horses finished AND stopped at maxPosition
+    // Race ends as soon as the last horse finishes
     const allFinished = updatedHorses.every(h => h.finishTime !== null);
-    const allStopped = updatedHorses.every(h => h.position >= this.config.maxPosition);
 
-    if (allFinished && allStopped) {
+    if (allFinished) {
       this.finishRace();
     }
-  }
-
-  private getNextRank(): number {
-    const finishedCount = this.horses().filter(h => h.finishTime !== null).length;
-    return finishedCount + 1;
   }
 
   private finishRace(): void {
     this.stopRaceLoop();
     this.raceState.set('finished');
     this.raceEndTime.set(Date.now());
+  }
+
+  private getFinishLinePositionForDuration(seconds: number): number {
+    const averageStep = this.config.minSteps + ((this.config.maxSteps - 1) / 2);
+    const ticksPerSecond = 1000 / this.config.updateInterval;
+
+    return Math.max(1, Math.round(seconds * ticksPerSecond * averageStep));
   }
 }
