@@ -55,11 +55,11 @@
     }
   </div>
 
-  <div class="flex justify-center gap-3">
+  <div class="flex w-full flex-wrap justify-center gap-3 lg:w-auto">
     @if (raceState() === 'ready') {
       <button
         type="button"
-        class="rounded-lg bg-emerald-500 px-8 py-3 text-lg font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-emerald-600 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2"
+        class="w-full rounded-lg bg-emerald-500 px-8 py-3 text-lg font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-emerald-600 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 sm:w-auto"
         (click)="handleStart()"
         aria-label="Start race"
       >
@@ -70,7 +70,7 @@
     @if (raceState() === 'racing') {
       <button
         type="button"
-        class="rounded-lg border-2 border-gray-300 bg-white px-8 py-3 text-base font-semibold text-gray-700 shadow-sm transition hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400 focus-visible:ring-offset-2"
+        class="w-full rounded-lg border-2 border-gray-300 bg-white px-8 py-3 text-base font-semibold text-gray-700 shadow-sm transition hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400 focus-visible:ring-offset-2 sm:w-auto"
         (click)="handlePause()"
         aria-label="Pause race"
       >
@@ -81,7 +81,7 @@
     @if (raceState() === 'paused') {
       <button
         type="button"
-        class="rounded-lg bg-emerald-500 px-8 py-3 text-base font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-emerald-600 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2"
+        class="w-full rounded-lg bg-emerald-500 px-8 py-3 text-base font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-emerald-600 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 sm:w-auto"
         (click)="handleResume()"
         aria-label="Resume race"
       >
@@ -92,7 +92,7 @@
     @if (raceState() !== 'setup' && raceState() !== 'racing') {
       <button
         type="button"
-        class="rounded-lg border-2 border-red-600 bg-white px-8 py-3 text-base font-semibold text-red-600 shadow-sm transition hover:bg-red-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 focus-visible:ring-offset-2"
+        class="w-full rounded-lg border-2 border-red-600 bg-white px-8 py-3 text-base font-semibold text-red-600 shadow-sm transition hover:bg-red-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 focus-visible:ring-offset-2 sm:w-auto"
         (click)="handleClear()"
         aria-label="Clear race"
       >

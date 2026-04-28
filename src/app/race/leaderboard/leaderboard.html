@@ -1,23 +1,10 @@
 <div class="rounded-lg bg-white p-4 shadow-md md:p-6" role="region" aria-label="Leaderboard">
-  <h2 class="mb-4 text-center text-2xl font-bold text-gray-800 md:text-xl">Live Leaderboard</h2>
+  <h2 class="mb-4 text-center text-xl font-bold text-gray-800 md:text-2xl">Live Leaderboard</h2>
 
   <div class="flex flex-col gap-3">
     @for (horse of topHorses(); track horse.id; let index = $index) {
       <div
-        class="flex items-center gap-4 rounded-lg border-2 border-transparent bg-gray-50 p-3 transition"
-        [class.bg-green-50]="horse.finishTime !== null"
-        [class.border-green-300]="horse.finishTime !== null"
-        [class.bg-gradient-to-br]="index < 3"
-        [class.from-amber-100]="index === 0"
-        [class.to-amber-200]="index === 0"
-        [class.border-amber-400]="index === 0"
-        [class.shadow-md]="index === 0"
-        [class.from-gray-200]="index === 1"
-        [class.to-gray-300]="index === 1"
-        [class.border-gray-400]="index === 1"
-        [class.from-orange-200]="index === 2"
-        [class.to-orange-300]="index === 2"
-        [class.border-orange-400]="index === 2"
+        [class]="itemClasses(index, horse.finishTime !== null)"
       >
         <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-base font-bold text-white shadow-sm md:h-10 md:w-10 md:text-lg" [style.background-color]="horse.color">
           {{ index + 1 }}

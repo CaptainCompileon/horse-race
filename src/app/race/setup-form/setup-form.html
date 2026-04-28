@@ -76,13 +76,13 @@
               type="text"
               [value]="name"
               (input)="updateNameAtIndex($index, $any($event.target).value)"
-               class="flex-1 rounded-md border border-gray-300 px-2 py-2 text-base transition focus-visible:border-blue-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-200"
+              class="flex-1 rounded-md border border-gray-300 px-2 py-2 text-base transition focus-visible:border-blue-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-200"
               placeholder="Enter name"
             />
             <button
               type="button"
               (click)="removeNameAtIndex($index)"
-               class="h-8 w-8 cursor-pointer rounded-md border border-red-300 bg-red-100 p-0 text-2xl leading-none font-bold text-red-600 transition hover:border-red-400 hover:bg-red-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-200 disabled:cursor-not-allowed disabled:opacity-50"
+              class="h-8 w-8 cursor-pointer rounded-md border border-red-300 bg-red-100 p-0 text-2xl leading-none font-bold text-red-600 transition hover:border-red-400 hover:bg-red-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-200 disabled:cursor-not-allowed disabled:opacity-50"
               [disabled]="namesList().length === 1"
               aria-label="Remove name"
             >
